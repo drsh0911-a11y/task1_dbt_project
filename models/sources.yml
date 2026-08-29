@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: RAW_ECOMMERCE
+    database: ECOMMERCE_DB
+    schema: RAW_ECOMMERCE
+    tables:
+      - name: customers
+        identifier: RAW_CUSTOMERS  # Change this to your actual table name in Snowflake if it's different
+      - name: orders
+        identifier: RAW_ORDERS      # Change this to your actual table name in Snowflake if it's different
+      - name: products
+        identifier: RAW_PRODUCTS  # Change this to your actual table name in Snowflake if it's different

@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: my_first_dbt_model
+    description: "A starter dbt model"
+
+  - name: my_second_dbt_model
+    description: "A starter dbt model"
+
+  - name: stg_customers
+    description: "Staged customer records from raw e-commerce data"
+
+  - name: stg_orders
+    description: "Staged order records from raw e-commerce data"
+
+  - name: stg_products
+    description: "Staged product catalog data from raw e-commerce data"
+
+  - name: fct_customer_orders
+    description: "Core mart model combining customer details and order summaries"
