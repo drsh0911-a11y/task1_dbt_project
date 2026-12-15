@@ -1,15 +1,20 @@
-Welcome to your new dbt project!
+# dbt + Snowflake: E-Commerce Models
 
-### Using the starter project
+A dbt project that models raw e-commerce data from Snowflake (`RAW_ECOMMERCE` source).
 
-Try running the following commands:
-- dbt run
-- dbt test
+## Models
+| Layer | Model | Materialization |
+|---|---|---|
+| staging | `stg_customers`, `stg_orders`, `stg_products` | view |
+| marts | `fct_customer_orders` | **incremental** (`unique_key = order_id`, only new `order_date`s on later runs) |
 
+## Also included
+- `sources.yml` and `schema.yml` with column tests
+- Custom singular test `tests/assert_fct_customer_orders_positive.sql`
+- Macro `cents_to_dollars`
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+## Run
+```bash
+dbt deps && dbt run && dbt test
+```
+Requires a `profiles.yml` with a Snowflake connection (not committed).
